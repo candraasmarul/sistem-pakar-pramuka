@@ -53,6 +53,10 @@ legend{font-weight:600;padding:0;margin-bottom:6px}
 .cek input{width:20px;height:20px;accent-color:var(--red);margin:0}
 .cek:has(input:checked){border-color:var(--red);background:var(--redsoft)}
 .cek:has(input:disabled){opacity:.4;cursor:not-allowed}
+.ringkas{display:none;margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--redsoft)}
+.ringkas b{color:var(--red)}
+.ringkas a{display:inline-block;padding:10px 0 2px}
+@media(max-width:860px){.ringkas{display:block}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--red)}
@@ -136,11 +140,12 @@ footer a{color:#fff}
      <p class="small" id="sku-info" style="margin:0"></p>
      <div id="sku"></div>
     </fieldset>
+    <p class="ringkas">Hasil: <b id="ringkas-isi"></b><br><a href="#hasil">Lihat proses penalaran</a></p>
     <p class="small" style="margin-top:14px;margin-bottom:0">Coba contoh lain:</p>
     <div class="chips" id="contoh" style="margin-top:8px"></div>
    </form>
 
-   <div class="panel" aria-live="polite">
+   <div class="panel" id="hasil" aria-live="polite">
     <h3>Hasil rekomendasi</h3>
     <div class="hasil">
      <div><span class="lbl">Golongan</span><strong id="gol">-</strong></div>
@@ -723,6 +728,7 @@ function run(changed) {
   $("gol").textContent = f.golongan || "-";
   $("ting").textContent = f.tingkatan || "-";
   $("saran").textContent = f.saran || "";
+  $("ringkas-isi").textContent = (f.golongan || "-") + (f.tingkatan ? ", " + f.tingkatan : "");
 
   const awal = "usia = " + usia + (nomor.length ? ", " + nomor.map(n => SKU[n - 1][1]).join(", ") : ", belum ada SKU");
   $("rantai").innerHTML = `<li><b>Fakta awal</b><span>${esc(awal)}</span></li>` +
