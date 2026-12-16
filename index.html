@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem pakar Pramuka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#17110b);
+--ink:light-dark(#2a1c10,#f2e8d6);
+--muted:light-dark(#6a5643,#c2b096);
+--khaki:light-dark(#c9a96e,#33251a);
+--panel:light-dark(#ffffff,#211810);
+--soft:light-dark(#f5eddf,#2a1f15);
+--line:light-dark(#e2d3b8,#45331f);
+--brown:light-dark(#3b2716,#0f0a06);
+--red:light-dark(#b80f2a,#ff6b7d);
+--redsoft:light-dark(#fbe4e7,#4a1a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);max-width:22ch}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:24px}
+h4{font-size:20px}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--khaki)}
+.lead{font-size:18px;margin-bottom:.4em}
+.small{font-size:14px;color:var(--muted)}
+.top .small{color:inherit;opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 26px;font-weight:600}
+nav a{padding:10px 0;text-decoration-thickness:2px;text-underline-offset:4px}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border-radius:14px;padding:clamp(18px,2.4vw,28px);box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 30px rgba(60,35,10,.12)}
+label{font-weight:600}
+input[type=number]{display:block;width:100%;max-width:200px;font:inherit;font-size:22px;font-weight:700;padding:10px 14px;margin:6px 0 4px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible,.cek input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.err{color:var(--red);font-weight:600;margin:4px 0 0}
+fieldset{border:0;padding:0;margin:18px 0 0}
+legend{font-weight:600;padding:0;margin-bottom:6px}
+.grp{margin-top:10px}
+.gname{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+.cek{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px 6px 10px;margin:0 6px 6px 0;border:2px solid var(--line);border-radius:10px;cursor:pointer;font-weight:500}
+.cek input{width:20px;height:20px;accent-color:var(--red);margin:0}
+.cek:has(input:checked){border-color:var(--red);background:var(--redsoft)}
+.cek:has(input:disabled){opacity:.4;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--red)}
+.hasil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hasil div{background:var(--soft);border-radius:10px;padding:12px 16px}
+.lbl{display:block;font-size:14px;color:var(--muted)}
+.hasil strong{display:block;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:clamp(28px,3.4vw,40px);line-height:1.05}
+#ting{color:var(--red)}
+#saran{margin:14px 0 18px;font-size:17px}
+.rantai{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.rantai li{display:flex;flex-direction:column;justify-content:center;padding:8px 12px;border-radius:10px;border:2px solid var(--line);max-width:100%}
+.rantai li b{font-size:14px;color:var(--red)}
+.rantai .sep{border:0;padding:0 2px;font-weight:700;color:var(--muted)}
+.fakta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.fk{font-size:14px;padding:4px 8px;border-radius:6px;background:var(--soft)}
+.fk.ya{background:var(--redsoft);font-weight:700}
+.siklus{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.siklus li{border-left:4px solid var(--line);padding:4px 0 4px 14px}
+.siklus li.on{border-left-color:var(--red)}
+.siklus dl{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:2px 12px;margin:0}
+.siklus dt{color:var(--muted);font-size:15px}
+.siklus dd{margin:0}
+@media(max-width:520px){.siklus dl{grid-template-columns:minmax(0,1fr)}.siklus dd{margin-bottom:6px}.hasil{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted)}
+td:first-child{font-weight:700;white-space:nowrap}
+tr.th td{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:22px;padding-top:22px;border-bottom:2px solid var(--ink);white-space:normal}
+tr.on td{background:var(--redsoft)}
+tr.on td:first-child{color:var(--red)}
+.code{background:var(--brown);color:#f2e8d6}
+.code .small{color:#d9c7a8}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0}
+.code button{background:#c9a96e;color:#2a1c10;border-color:#c9a96e}
+pre{overflow:auto;max-height:560px;margin:0;padding:18px;border-radius:12px;background:#000;color:#f2e8d6;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.cara{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.cara{grid-template-columns:minmax(0,1fr)}}
+.cara .panel{box-shadow:none;border:2px solid var(--line)}
+.cara ol{padding-left:1.3em;margin:0}
+.cara li{margin-bottom:8px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.alur{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
+.alur span{padding:10px 14px;border-radius:10px;background:var(--soft);font-weight:600}
+.alur span.k{background:var(--khaki)}
+.alur i{align-self:center;font-style:normal;font-weight:700;color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols ul,.cols ol{padding-left:1.2em;margin:0}
+.cols li{margin-bottom:6px}
+footer{background:var(--brown);color:#e9dcc4}
+footer a{color:#fff}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;white-space:normal;color:var(--muted);font-weight:400}.stack td:empty{display:none}.stack tr.th td{padding-inline-start:0}.stack tr.th td::before{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band top" id="coba">
+ <div class="wrap">
+  <h1>Sistem Pakar Golongan dan Tingkatan Pramuka</h1>
+  <p class="lead">Rekomendasi golongan dan tingkatan berdasarkan usia dan pencapaian SKU, menggunakan metode forward chaining.</p>
+  <p class="small">Tugas akhir mata kuliah Sistem Berbasis Pengetahuan</p>
+  <nav class="scroll" aria-label="Bagian halaman">
+   <a href="#coba">Coba sistem</a>
+   <a href="#aturan-bagian">Basis pengetahuan</a>
+   <a href="#kode-bagian">Kode Python</a>
+   <a href="#cara">Cara menjalankan</a>
+   <a href="#penjelasan">Penjelasan</a>
+  </nav>
+
+  <div class="tool">
+   <form class="panel" id="f" novalidate>
+    <h3>Masukan</h3>
+    <label for="usia">Usia (tahun)</label>
+    <input id="usia" type="number" min="1" max="100" step="1" inputmode="numeric" value="13">
+    <p class="err" id="err" hidden>Isi usia dengan angka bulat 1 sampai 100.</p>
+    <fieldset>
+     <legend>SKU yang sudah dipenuhi</legend>
+     <p class="small" id="sku-info" style="margin:0"></p>
+     <div id="sku"></div>
+    </fieldset>
+    <p class="small" style="margin-top:14px;margin-bottom:0">Coba contoh lain:</p>
+    <div class="chips" id="contoh" style="margin-top:8px"></div>
+   </form>
+
+   <div class="panel" aria-live="polite">
+    <h3>Hasil rekomendasi</h3>
+    <div class="hasil">
+     <div><span class="lbl">Golongan</span><strong id="gol">-</strong></div>
+     <div><span class="lbl">Tingkatan</span><strong id="ting">-</strong></div>
+    </div>
+    <p id="saran"></p>
+    <span class="lbl">Rantai penalaran</span>
+    <ol class="rantai" id="rantai"></ol>
+    <h4>Proses forward chaining</h4>
+    <span class="lbl">Fakta awal (memori kerja)</span>
+    <div class="fakta" id="fakta"></div>
+    <ol class="siklus" id="siklus"></ol>
+   </div>
+  </div>
+  <p class="small" style="margin-top:16px">Isian awal adalah contoh: usia 13 tahun dengan SKU Penggalang Ramu dan Rakit. Hasil langsung berubah setiap kali isian diubah.</p>
+ </div>
+</section>
+
+<section class="band" id="aturan-bagian">
+ <div class="wrap">
+  <h2>Basis pengetahuan: 34 aturan JIKA–MAKA</h2>
+  <p>Aturan disusun dalam tiga tahap. Kesimpulan satu tahap menjadi fakta baru yang memicu aturan tahap berikutnya. Aturan yang terpicu pada konsultasi di atas ditandai merah.</p>
+  <div class="alur"><span class="k">usia</span><i>→</i><span>golongan (R1–R6)</span><i>→</i><span>tingkatan (R7–R19)</span><i>→</i><span>saran (R20–R34)</span></div>
+  <div class="scroll">
+   <table class="stack" id="aturan">
+    <thead><tr><th>Kode</th><th>JIKA</th><th>MAKA</th></tr></thead>
+    <tbody></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band code" id="kode-bagian">
+ <div class="wrap">
+  <h2>Kode Python</h2>
+  <p>Ini program lengkapnya (satu file, tanpa library tambahan). Versi web di atas memakai aturan dan cara penalaran yang sama.</p>
+  <div class="bar">
+   <button type="button" id="salin">Salin kode Python</button>
+   <span id="salin-st" class="small" role="status"></span>
+  </div>
+  <pre id="kode"># -*- coding: utf-8 -*-
+"""
+SISTEM PAKAR REKOMENDASI GOLONGAN DAN TINGKATAN PRAMUKA
+BERDASARKAN USIA DAN PENCAPAIAN SKU
+MENGGUNAKAN METODE FORWARD CHAINING
+
+Mata kuliah : Sistem Berbasis Pengetahuan
+Bahasa      : Python 3.6 atau lebih baru (tanpa library tambahan)
+
+Cara menjalankan:
+    python sistem_pakar_pramuka.py          -&gt; konsultasi (interaktif)
+    python sistem_pakar_pramuka.py --uji    -&gt; pengujian otomatis
+
+Komponen sistem pakar di file ini:
+    1. Basis pengetahuan : DAFTAR_SKU dan ATURAN (aturan JIKA-MAKA / IF-THEN)
+    2. Memori kerja      : dictionary `fakta`
+    3. Mesin inferensi   : fungsi forward_chaining()
+    4. Antarmuka pengguna: fungsi konsultasi() dan main()
+"""
+
+import operator
+import sys
+import textwrap
+
+# =====================================================================
+# 1. BASIS PENGETAHUAN
+# =====================================================================
+
+# SKU yang bisa dipilih pengguna. Setiap SKU menjadi satu fakta awal
+# bernilai "ya" (sudah dipenuhi) atau "tidak" (belum dipenuhi).
+DAFTAR_SKU = [
+    ("sku_siaga_mula", "SKU Siaga Mula"),
+    ("sku_siaga_bantu", "SKU Siaga Bantu"),
+    ("sku_siaga_tata", "SKU Siaga Tata"),
+    ("sku_penggalang_ramu", "SKU Penggalang Ramu"),
+    ("sku_penggalang_rakit", "SKU Penggalang Rakit"),
+    ("sku_penggalang_terap", "SKU Penggalang Terap"),
+    ("sku_penegak_bantara", "SKU Penegak Bantara"),
+    ("sku_penegak_laksana", "SKU Penegak Laksana"),
+    ("sku_pandega", "SKU Pandega"),
+]
+
+# Format satu aturan:
+#   (kode, [kondisi JIKA], (atribut, nilai) MAKA)
+# Setiap kondisi berbentuk (atribut, operator, nilai).
+# Semua kondisi dalam satu aturan digabung dengan DAN (AND).
+ATURAN = [
+    # ---- Tahap 1: golongan ditentukan oleh usia (SK Kwarnas No. 220/2007) ----
+    ("R1", [("usia", "&gt;=", 7), ("usia", "&lt;=", 10)], ("golongan", "Siaga")),
+    ("R2", [("usia", "&gt;=", 11), ("usia", "&lt;=", 15)], ("golongan", "Penggalang")),
+    ("R3", [("usia", "&gt;=", 16), ("usia", "&lt;=", 20)], ("golongan", "Penegak")),
+    ("R4", [("usia", "&gt;=", 21), ("usia", "&lt;=", 25)], ("golongan", "Pandega")),
+    ("R5", [("usia", "&lt;", 7)], ("golongan", "Belum cukup umur")),
+    ("R6", [("usia", "&gt;", 25)], ("golongan", "Anggota dewasa")),
+
+    # ---- Tahap 2: tingkatan ditentukan oleh golongan + SKU (harus berurutan) ----
+    ("R7", [("golongan", "==", "Siaga"), ("sku_siaga_mula", "==", "tidak")],
+     ("tingkatan", "Calon Siaga")),
+    ("R8", [("golongan", "==", "Siaga"), ("sku_siaga_mula", "==", "ya"),
+            ("sku_siaga_bantu", "==", "tidak")],
+     ("tingkatan", "Siaga Mula")),
+    ("R9", [("golongan", "==", "Siaga"), ("sku_siaga_mula", "==", "ya"),
+            ("sku_siaga_bantu", "==", "ya"), ("sku_siaga_tata", "==", "tidak")],
+     ("tingkatan", "Siaga Bantu")),
+    ("R10", [("golongan", "==", "Siaga"), ("sku_siaga_mula", "==", "ya"),
+             ("sku_siaga_bantu", "==", "ya"), ("sku_siaga_tata", "==", "ya")],
+     ("tingkatan", "Siaga Tata")),
+
+    ("R11", [("golongan", "==", "Penggalang"), ("sku_penggalang_ramu", "==", "tidak")],
+     ("tingkatan", "Calon Penggalang")),
+    ("R12", [("golongan", "==", "Penggalang"), ("sku_penggalang_ramu", "==", "ya"),
+             ("sku_penggalang_rakit", "==", "tidak")],
+     ("tingkatan", "Penggalang Ramu")),
+    ("R13", [("golongan", "==", "Penggalang"), ("sku_penggalang_ramu", "==", "ya"),
+             ("sku_penggalang_rakit", "==", "ya"), ("sku_penggalang_terap", "==", "tidak")],
+     ("tingkatan", "Penggalang Rakit")),
+    ("R14", [("golongan", "==", "Penggalang"), ("sku_penggalang_ramu", "==", "ya"),
+             ("sku_penggalang_rakit", "==", "ya"), ("sku_penggalang_terap", "==", "ya")],
+     ("tingkatan", "Penggalang Terap")),
+
+    ("R15", [("golongan", "==", "Penegak"), ("sku_penegak_bantara", "==", "tidak")],
+     ("tingkatan", "Calon Penegak")),
+    ("R16", [("golongan", "==", "Penegak"), ("sku_penegak_bantara", "==", "ya"),
+             ("sku_penegak_laksana", "==", "tidak")],
+     ("tingkatan", "Penegak Bantara")),
+    ("R17", [("golongan", "==", "Penegak"), ("sku_penegak_bantara", "==", "ya"),
+             ("sku_penegak_laksana", "==", "ya")],
+     ("tingkatan", "Penegak Laksana")),
+
+    ("R18", [("golongan", "==", "Pandega"), ("sku_pandega", "==", "tidak")],
+     ("tingkatan", "Calon Pandega")),
+    ("R19", [("golongan", "==", "Pandega"), ("sku_pandega", "==", "ya")],
+     ("tingkatan", "Pandega")),
+
+    # ---- Tahap 3: saran langkah berikutnya ditentukan oleh tingkatan ----
+    ("R20", [("tingkatan", "==", "Calon Siaga")],
+     ("saran", "Selesaikan SKU Siaga Mula agar dapat dilantik menjadi Siaga Mula.")),
+    ("R21", [("tingkatan", "==", "Siaga Mula")],
+     ("saran", "Lanjutkan dengan menyelesaikan SKU Siaga Bantu.")),
+    ("R22", [("tingkatan", "==", "Siaga Bantu")],
+     ("saran", "Lanjutkan dengan menyelesaikan SKU Siaga Tata.")),
+    ("R23", [("tingkatan", "==", "Siaga Tata")],
+     ("saran", "Tingkatan tertinggi golongan Siaga sudah dicapai. Bisa melanjutkan ke "
+               "Siaga Garuda, lalu naik ke golongan Penggalang pada usia 11 tahun.")),
+
+    ("R24", [("tingkatan", "==", "Calon Penggalang")],
+     ("saran", "Selesaikan SKU Penggalang Ramu agar dapat dilantik menjadi Penggalang Ramu.")),
+    ("R25", [("tingkatan", "==", "Penggalang Ramu")],
+     ("saran", "Lanjutkan dengan menyelesaikan SKU Penggalang Rakit.")),
+    ("R26", [("tingkatan", "==", "Penggalang Rakit")],
+     ("saran", "Lanjutkan dengan menyelesaikan SKU Penggalang Terap.")),
+    ("R27", [("tingkatan", "==", "Penggalang Terap")],
+     ("saran", "Tingkatan tertinggi golongan Penggalang sudah dicapai. Bisa melanjutkan "
+               "ke Penggalang Garuda, lalu naik ke golongan Penegak pada usia 16 tahun.")),
+
+    ("R28", [("tingkatan", "==", "Calon Penegak")],
+     ("saran", "Selesaikan SKU Penegak Bantara agar dapat dilantik menjadi Penegak Bantara.")),
+    ("R29", [("tingkatan", "==", "Penegak Bantara")],
+     ("saran", "Lanjutkan dengan menyelesaikan SKU Penegak Laksana.")),
+    ("R30", [("tingkatan", "==", "Penegak Laksana")],
+     ("saran", "Tingkatan tertinggi golongan Penegak sudah dicapai. Bisa melanjutkan "
+               "ke Penegak Garuda, lalu naik ke golongan Pandega pada usia 21 tahun.")),
+
+    ("R31", [("tingkatan", "==", "Calon Pandega")],
+     ("saran", "Selesaikan SKU Pandega agar dapat dilantik menjadi Pandega.")),
+    ("R32", [("tingkatan", "==", "Pandega")],
+     ("saran", "Tingkatan Pandega sudah dicapai. Bisa melanjutkan ke Pandega Garuda. "
+               "Setelah usia 25 tahun dapat menjadi anggota dewasa, misalnya Pembina.")),
+
+    ("R33", [("golongan", "==", "Belum cukup umur")],
+     ("saran", "Belum dapat menjadi peserta didik Pramuka. "
+               "Golongan Siaga dimulai pada usia 7 tahun.")),
+    ("R34", [("golongan", "==", "Anggota dewasa")],
+     ("saran", "Usia di atas 25 tahun bukan lagi peserta didik. Dapat bergabung "
+               "sebagai anggota dewasa, misalnya Pembina Pramuka.")),
+]
+
+# =====================================================================
+# 2 &amp; 3. MEMORI KERJA DAN MESIN INFERENSI (FORWARD CHAINING)
+# =====================================================================
+
+OPERATOR = {
+    "==": operator.eq,
+    "&gt;=": operator.ge,
+    "&lt;=": operator.le,
+    "&gt;": operator.gt,
+    "&lt;": operator.lt,
+}
+
+
+def kondisi_terpenuhi(kondisi, fakta):
+    """Benar jika atribut sudah ada di memori kerja dan nilainya cocok."""
+    atribut, op, nilai = kondisi
+    return atribut in fakta and OPERATOR[op](fakta[atribut], nilai)
+
+
+def teks_aturan(aturan):
+    """Mengubah aturan menjadi kalimat JIKA ... MAKA ... agar mudah dibaca."""
+    kode, jika, (atribut, nilai) = aturan
+    syarat = " DAN ".join("{} {} {}".format(a, op, v) for a, op, v in jika)
+    return "{}: JIKA {} MAKA {} = {}".format(kode, syarat, atribut, nilai)
+
+
+def forward_chaining(fakta_awal, tampilkan=True):
+    """
+    Mesin inferensi forward chaining (penalaran maju, dari fakta ke kesimpulan).
+
+    Setiap siklus:
+      1. Pencocokan     : cari semua aturan yang semua kondisinya benar
+                          (disebut conflict set).
+      2. Resolusi konflik: pilih aturan dengan nomor paling kecil.
+      3. Eksekusi       : tambahkan kesimpulan aturan itu ke memori kerja.
+    Aturan yang sudah dipicu tidak dipicu lagi.
+    Inferensi berhenti jika tidak ada lagi aturan yang cocok.
+
+    Mengembalikan (fakta akhir, daftar kode aturan yang dipicu).
+    """
+    tulis = print if tampilkan else (lambda *args, **kwargs: None)
+    fakta = dict(fakta_awal)  # memori kerja
+    dipicu = []
+
+    tulis("\n" + "=" * 70)
+    tulis("PROSES FORWARD CHAINING")
+    tulis("=" * 70)
+    tulis("Fakta awal (memori kerja):")
+    for atribut, nilai in fakta.items():
+        tulis("  - {} = {}".format(atribut, nilai))
+
+    siklus = 0
+    while True:
+        siklus += 1
+        conflict_set = [
+            aturan for aturan in ATURAN
+            if aturan[0] not in dipicu
+            and all(kondisi_terpenuhi(k, fakta) for k in aturan[1])
+        ]
+
+        tulis("\n--- Siklus {} ---".format(siklus))
+        if not conflict_set:
+            tulis("Aturan yang cocok : (tidak ada)")
+            tulis("Tidak ada aturan baru yang bisa dipicu. Inferensi berhenti.")
+            break
+
+        tulis("Aturan yang cocok : " + ", ".join(a[0] for a in conflict_set))
+        aturan = conflict_set[0]
+        atribut, nilai = aturan[2]
+        fakta[atribut] = nilai
+        dipicu.append(aturan[0])
+        tulis(textwrap.fill(teks_aturan(aturan), width=78,
+                            initial_indent="Aturan dipicu     : ",
+                            subsequent_indent=" " * 20))
+        tulis("Fakta baru        : {} = {}".format(atribut, nilai))
+
+    tulis("\nUrutan aturan yang dipicu: " + " -&gt; ".join(dipicu))
+    return fakta, dipicu
+
+
+# =====================================================================
+# 4. ANTARMUKA PENGGUNA
+# =====================================================================
+
+def buat_fakta_awal(usia, nomor_sku):
+    """Fakta awal: usia + status setiap SKU (nomor 1..9 yang dipenuhi = 'ya')."""
+    fakta = {"usia": usia}
+    for nomor, (kode, _) in enumerate(DAFTAR_SKU, start=1):
+        fakta[kode] = "ya" if nomor in nomor_sku else "tidak"
+    return fakta
+
+
+def ke_angka(teks):
+    try:
+        return int(teks)
+    except ValueError:
+        return None
+
+
+def tanya_usia():
+    while True:
+        usia = ke_angka(input("Masukkan usia (tahun): ").strip())
+        if usia is not None and 1 &lt;= usia &lt;= 100:
+            return usia
+        print("  Usia harus berupa angka bulat 1 sampai 100. Silakan ulangi.")
+
+
+def nomor_sku_golongan(golongan):
+    """Nomor SKU (1..9) milik satu golongan, urut dari tingkatan terendah."""
+    return [n for n, (_, nama) in enumerate(DAFTAR_SKU, start=1) if nama.split()[1] == golongan]
+
+
+def sku_sah(nomor, golongan):
+    """Sah jika semua SKU dari golongan ini dan berurutan dari bawah (misalnya 4, 4 5, atau 4 5 6)."""
+    return nomor == set(nomor_sku_golongan(golongan)[:len(nomor)])
+
+
+def tanya_sku(golongan):
+    boleh = nomor_sku_golongan(golongan)
+    if not boleh:
+        print("\nUsia ini tidak termasuk peserta didik, jadi tidak ada SKU yang perlu diisi.")
+        return set()
+    print("\nSesuai usia, golongan Anda {}. SKU yang bisa dipilih:".format(golongan))
+    for n in boleh:
+        print("  {}. {}".format(n, DAFTAR_SKU[n - 1][1]))
+    sah = ["Enter (belum ada)"] + [" ".join(map(str, boleh[:k])) for k in range(1, len(boleh) + 1)]
+    print("Ketik nomor SKU yang SUDAH dipenuhi, harus berurutan dari yang terendah.")
+    print("Pilihan yang sah: " + ", ".join(sah))
+    while True:
+        nomor = {ke_angka(b) for b in input("Nomor SKU: ").replace(",", " ").split()}
+        if sku_sah(nomor, golongan):
+            return nomor
+        print("  Pilihan tidak sah. Gunakan salah satu: " + ", ".join(sah))
+
+
+def tampilkan_hasil(fakta):
+    print("\n" + "=" * 70)
+    print("HASIL REKOMENDASI")
+    print("=" * 70)
+    print("Usia      : {} tahun".format(fakta["usia"]))
+    print("Golongan  : {}".format(fakta.get("golongan", "-")))
+    print("Tingkatan : {}".format(fakta.get("tingkatan", "-")))
+    print(textwrap.fill(fakta.get("saran", "-"), width=70,
+                        initial_indent="Saran     : ", subsequent_indent=" " * 12))
+
+
+def tampilkan_basis_pengetahuan():
+    print("\n" + "=" * 70)
+    print("BASIS PENGETAHUAN ({} aturan)".format(len(ATURAN)))
+    print("=" * 70)
+    atribut_sebelumnya = None
+    for aturan in ATURAN:
+        atribut = aturan[2][0]
+        if atribut != atribut_sebelumnya:
+            print("\n[Aturan untuk menentukan: {}]".format(atribut))
+            atribut_sebelumnya = atribut
+        print(textwrap.fill(teks_aturan(aturan), width=78, subsequent_indent="      "))
+
+
+def konsultasi():
+    print("\n--- KONSULTASI ---")
+    usia = tanya_usia()
+    # Pilihan SKU dibatasi pada golongan hasil aturan R1-R6, supaya tidak bisa memilih SKU lintas golongan.
+    golongan = forward_chaining({"usia": usia}, tampilkan=False)[0].get("golongan")
+    nomor_sku = tanya_sku(golongan)
+    fakta, _ = forward_chaining(buat_fakta_awal(usia, nomor_sku))
+    tampilkan_hasil(fakta)
+
+
+def main():
+    print("=" * 70)
+    print("SISTEM PAKAR REKOMENDASI GOLONGAN DAN TINGKATAN PRAMUKA")
+    print("Metode: Forward Chaining")
+    print("=" * 70)
+    try:
+        while True:
+            print("\nMenu:")
+            print("  1. Konsultasi (cari golongan dan tingkatan)")
+            print("  2. Lihat basis pengetahuan (daftar aturan)")
+            print("  0. Keluar")
+            pilihan = input("Pilih menu [1/2/0]: ").strip()
+            if pilihan == "1":
+                konsultasi()
+            elif pilihan == "2":
+                tampilkan_basis_pengetahuan()
+            elif pilihan == "0":
+                break
+            else:
+                print("  Pilihan tidak dikenal. Ketik 1, 2, atau 0.")
+    except (EOFError, KeyboardInterrupt):
+        print()
+    print("Terima kasih. Program selesai.")
+
+
+# =====================================================================
+# PENGUJIAN OTOMATIS (python sistem_pakar_pramuka.py --uji)
+# =====================================================================
+
+def uji():
+    # (usia, nomor SKU yang dipenuhi, golongan yang diharapkan, tingkatan yang diharapkan)
+    kasus = [
+        (8, [], "Siaga", "Calon Siaga"),
+        (8, [1], "Siaga", "Siaga Mula"),
+        (9, [1, 2], "Siaga", "Siaga Bantu"),
+        (10, [1, 2, 3], "Siaga", "Siaga Tata"),
+        (12, [], "Penggalang", "Calon Penggalang"),
+        (12, [4], "Penggalang", "Penggalang Ramu"),
+        (13, [4, 5], "Penggalang", "Penggalang Rakit"),
+        (15, [4, 5, 6], "Penggalang", "Penggalang Terap"),
+        (16, [], "Penegak", "Calon Penegak"),
+        (17, [7], "Penegak", "Penegak Bantara"),
+        (20, [7, 8], "Penegak", "Penegak Laksana"),
+        (21, [], "Pandega", "Calon Pandega"),
+        (25, [9], "Pandega", "Pandega"),
+        (5, [], "Belum cukup umur", None),
+        (30, [9], "Anggota dewasa", None),
+        # SKU tidak berurutan: Rakit tanpa Ramu tetap Calon Penggalang
+        (12, [5], "Penggalang", "Calon Penggalang"),
+        # SKU golongan lama tidak berlaku di golongan baru
+        (11, [1, 2, 3], "Penggalang", "Calon Penggalang"),
+        # batas usia
+        (7, [1], "Siaga", "Siaga Mula"),
+        (6, [], "Belum cukup umur", None),
+        (26, [], "Anggota dewasa", None),
+    ]
+    semua_dipicu = set()
+    for usia, nomor_sku, golongan, tingkatan in kasus:
+        fakta, dipicu = forward_chaining(buat_fakta_awal(usia, set(nomor_sku)), tampilkan=False)
+        hasil = (fakta.get("golongan"), fakta.get("tingkatan"))
+        assert hasil == (golongan, tingkatan), "usia {}, SKU {}: dapat {}".format(usia, nomor_sku, hasil)
+        assert "saran" in fakta, "usia {}, SKU {}: tidak ada saran".format(usia, nomor_sku)
+        semua_dipicu.update(dipicu)
+        print("  LULUS  usia {:&gt;2}, SKU {:&lt;10} -&gt; {} / {}".format(
+            usia, str(nomor_sku), golongan, tingkatan or "-"))
+    # Pemeriksaan masukan SKU: hanya satu golongan dan berurutan.
+    assert sku_sah(set(), "Penggalang") and sku_sah({4, 5}, "Penggalang") and sku_sah({9}, "Pandega")
+    assert not sku_sah({5}, "Penggalang"), "Rakit tanpa Ramu harus ditolak"
+    assert not sku_sah({1, 4}, "Penggalang"), "SKU lintas golongan harus ditolak"
+    assert not sku_sah({None}, "Siaga") and not sku_sah({1}, "Belum cukup umur")
+    belum_teruji = [a[0] for a in ATURAN if a[0] not in semua_dipicu]
+    assert not belum_teruji, "Aturan belum pernah dipicu: {}".format(belum_teruji)
+    print("Semua {} kasus lulus dan seluruh {} aturan pernah dipicu.".format(len(kasus), len(ATURAN)))
+
+
+if __name__ == "__main__":
+    if "--uji" in sys.argv:
+        uji()
+    else:
+        main()
+</pre>
+ </div>
+</section>
+
+<section class="band" id="cara">
+ <div class="wrap">
+  <h2>Cara menjalankan program Python</h2>
+  <div class="cara">
+   <div class="panel">
+    <h3>Tanpa instal apa pun</h3>
+    <ol>
+     <li>Tekan tombol <b>Salin kode Python</b> di atas.</li>
+     <li>Buka <a href="https://www.programiz.com/python-programming/online-compiler/">programiz.com/python-programming/online-compiler</a> di browser.</li>
+     <li>Hapus contoh kode yang ada di sana, lalu tempel kode (Ctrl+V, atau tekan lama lalu Tempel di HP).</li>
+     <li>Tekan <b>Run</b>. Di bagian output, ketik <code>1</code> lalu Enter untuk konsultasi, isi usia, lalu nomor SKU sesuai pilihan yang ditampilkan (contoh <code>4 5</code>).</li>
+    </ol>
+   </div>
+   <div class="panel">
+    <h3>Di laptop atau komputer</h3>
+    <ol>
+     <li>Instal Python dari <a href="https://www.python.org/downloads/">python.org/downloads</a>. Di Windows, centang <b>Add python.exe to PATH</b> saat instalasi.</li>
+     <li>Buka Notepad, tempel kode, lalu simpan dengan nama <code>sistem_pakar_pramuka.py</code> (pilih Save as type: <b>All files</b>).</li>
+     <li>Buka Command Prompt di folder file itu, lalu ketik <code>python sistem_pakar_pramuka.py</code>.</li>
+     <li>Untuk pengujian otomatis, ketik <code>python sistem_pakar_pramuka.py --uji</code>.</li>
+    </ol>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="penjelasan" style="background:var(--soft)">
+ <div class="wrap">
+  <h2>Penjelasan singkat</h2>
+  <div class="cols">
+   <div>
+    <h3>Komponen sistem pakar</h3>
+    <ul>
+     <li><b>Basis pengetahuan</b>: daftar 9 SKU dan 34 aturan JIKA–MAKA (<code>DAFTAR_SKU</code>, <code>ATURAN</code>).</li>
+     <li><b>Memori kerja</b>: kumpulan fakta, mula-mula usia dan status 9 SKU (<code>fakta</code>).</li>
+     <li><b>Mesin inferensi</b>: forward chaining (<code>forward_chaining()</code>).</li>
+     <li><b>Antarmuka</b>: menu, pertanyaan, dan tampilan hasil (<code>konsultasi()</code>, <code>main()</code>).</li>
+    </ul>
+    <h3 style="margin-top:22px">Golongan menurut usia</h3>
+    <div class="alur" style="margin-bottom:0"><span>Siaga 7–10</span><span>Penggalang 11–15</span><span>Penegak 16–20</span><span>Pandega 21–25</span></div>
+   </div>
+   <div>
+    <h3>Langkah forward chaining</h3>
+    <ol>
+     <li>Fakta awal dimasukkan ke memori kerja.</li>
+     <li><b>Pencocokan</b>: kumpulkan semua aturan yang semua kondisinya benar (conflict set).</li>
+     <li><b>Resolusi konflik</b>: pilih aturan dengan nomor paling kecil.</li>
+     <li><b>Eksekusi</b>: kesimpulan aturan ditambahkan sebagai fakta baru. Aturan yang sudah dipicu tidak dipicu lagi.</li>
+     <li>Ulangi langkah 2–4 sampai tidak ada aturan yang cocok.</li>
+    </ol>
+    <h3 style="margin-top:22px">Batasan</h3>
+    <ul>
+     <li>Setiap SKU dihitung satu fakta (sudah atau belum), tidak per butir.</li>
+     <li>Hanya SKU golongan yang sesuai usia yang bisa dipilih, dan harus berurutan dari yang terendah.</li>
+     <li>TKK, pelantikan, dan Pramuka Garuda tidak dijadikan aturan.</li>
+     <li>Anggota baru disebut "Calon …". Di beberapa materi, anggota baru Penegak dan Pandega disebut "Tamu".</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <h3>Sumber</h3>
+  <ul>
+   <li><a href="https://pramuka.or.id/files/document/Salinan-SK-220-2007-Pokok-Pokok-Organisasi-Gerakan-Pramuka.pdf">Keputusan Kwartir Nasional Gerakan Pramuka No. 220 Tahun 2007</a> (batas usia setiap golongan)</li>
+   <li><a href="https://www.cnnindonesia.com/edukasi/20260727110206-569-1385219/4-tingkatan-pramuka-berdasarkan-usia">CNN Indonesia: 4 Tingkatan Pramuka berdasarkan Usia</a> (nama tingkatan dan syarat naik tingkat)</li>
+   <li><a href="https://sipram.jambikota.go.id/download/materi/SEJARAH_DAN_TINGKATAN_KEANGGOTAAN_KEPRAMUKAAN_YV2UX.pdf">Materi Sejarah dan Tingkatan Keanggotaan Kepramukaan, Pemerintah Kota Jambi</a></li>
+  </ul>
+ </div>
+</footer>
+
+<script id="engine">
+// Basis pengetahuan dan mesin inferensi, dibuat langsung dari program Python.
+var RULES = [["R1", [["usia", ">=", 7], ["usia", "\u003c=", 10]], ["golongan", "Siaga"]], ["R2", [["usia", ">=", 11], ["usia", "\u003c=", 15]], ["golongan", "Penggalang"]], ["R3", [["usia", ">=", 16], ["usia", "\u003c=", 20]], ["golongan", "Penegak"]], ["R4", [["usia", ">=", 21], ["usia", "\u003c=", 25]], ["golongan", "Pandega"]], ["R5", [["usia", "\u003c", 7]], ["golongan", "Belum cukup umur"]], ["R6", [["usia", ">", 25]], ["golongan", "Anggota dewasa"]], ["R7", [["golongan", "==", "Siaga"], ["sku_siaga_mula", "==", "tidak"]], ["tingkatan", "Calon Siaga"]], ["R8", [["golongan", "==", "Siaga"], ["sku_siaga_mula", "==", "ya"], ["sku_siaga_bantu", "==", "tidak"]], ["tingkatan", "Siaga Mula"]], ["R9", [["golongan", "==", "Siaga"], ["sku_siaga_mula", "==", "ya"], ["sku_siaga_bantu", "==", "ya"], ["sku_siaga_tata", "==", "tidak"]], ["tingkatan", "Siaga Bantu"]], ["R10", [["golongan", "==", "Siaga"], ["sku_siaga_mula", "==", "ya"], ["sku_siaga_bantu", "==", "ya"], ["sku_siaga_tata", "==", "ya"]], ["tingkatan", "Siaga Tata"]], ["R11", [["golongan", "==", "Penggalang"], ["sku_penggalang_ramu", "==", "tidak"]], ["tingkatan", "Calon Penggalang"]], ["R12", [["golongan", "==", "Penggalang"], ["sku_penggalang_ramu", "==", "ya"], ["sku_penggalang_rakit", "==", "tidak"]], ["tingkatan", "Penggalang Ramu"]], ["R13", [["golongan", "==", "Penggalang"], ["sku_penggalang_ramu", "==", "ya"], ["sku_penggalang_rakit", "==", "ya"], ["sku_penggalang_terap", "==", "tidak"]], ["tingkatan", "Penggalang Rakit"]], ["R14", [["golongan", "==", "Penggalang"], ["sku_penggalang_ramu", "==", "ya"], ["sku_penggalang_rakit", "==", "ya"], ["sku_penggalang_terap", "==", "ya"]], ["tingkatan", "Penggalang Terap"]], ["R15", [["golongan", "==", "Penegak"], ["sku_penegak_bantara", "==", "tidak"]], ["tingkatan", "Calon Penegak"]], ["R16", [["golongan", "==", "Penegak"], ["sku_penegak_bantara", "==", "ya"], ["sku_penegak_laksana", "==", "tidak"]], ["tingkatan", "Penegak Bantara"]], ["R17", [["golongan", "==", "Penegak"], ["sku_penegak_bantara", "==", "ya"], ["sku_penegak_laksana", "==", "ya"]], ["tingkatan", "Penegak Laksana"]], ["R18", [["golongan", "==", "Pandega"], ["sku_pandega", "==", "tidak"]], ["tingkatan", "Calon Pandega"]], ["R19", [["golongan", "==", "Pandega"], ["sku_pandega", "==", "ya"]], ["tingkatan", "Pandega"]], ["R20", [["tingkatan", "==", "Calon Siaga"]], ["saran", "Selesaikan SKU Siaga Mula agar dapat dilantik menjadi Siaga Mula."]], ["R21", [["tingkatan", "==", "Siaga Mula"]], ["saran", "Lanjutkan dengan menyelesaikan SKU Siaga Bantu."]], ["R22", [["tingkatan", "==", "Siaga Bantu"]], ["saran", "Lanjutkan dengan menyelesaikan SKU Siaga Tata."]], ["R23", [["tingkatan", "==", "Siaga Tata"]], ["saran", "Tingkatan tertinggi golongan Siaga sudah dicapai. Bisa melanjutkan ke Siaga Garuda, lalu naik ke golongan Penggalang pada usia 11 tahun."]], ["R24", [["tingkatan", "==", "Calon Penggalang"]], ["saran", "Selesaikan SKU Penggalang Ramu agar dapat dilantik menjadi Penggalang Ramu."]], ["R25", [["tingkatan", "==", "Penggalang Ramu"]], ["saran", "Lanjutkan dengan menyelesaikan SKU Penggalang Rakit."]], ["R26", [["tingkatan", "==", "Penggalang Rakit"]], ["saran", "Lanjutkan dengan menyelesaikan SKU Penggalang Terap."]], ["R27", [["tingkatan", "==", "Penggalang Terap"]], ["saran", "Tingkatan tertinggi golongan Penggalang sudah dicapai. Bisa melanjutkan ke Penggalang Garuda, lalu naik ke golongan Penegak pada usia 16 tahun."]], ["R28", [["tingkatan", "==", "Calon Penegak"]], ["saran", "Selesaikan SKU Penegak Bantara agar dapat dilantik menjadi Penegak Bantara."]], ["R29", [["tingkatan", "==", "Penegak Bantara"]], ["saran", "Lanjutkan dengan menyelesaikan SKU Penegak Laksana."]], ["R30", [["tingkatan", "==", "Penegak Laksana"]], ["saran", "Tingkatan tertinggi golongan Penegak sudah dicapai. Bisa melanjutkan ke Penegak Garuda, lalu naik ke golongan Pandega pada usia 21 tahun."]], ["R31", [["tingkatan", "==", "Calon Pandega"]], ["saran", "Selesaikan SKU Pandega agar dapat dilantik menjadi Pandega."]], ["R32", [["tingkatan", "==", "Pandega"]], ["saran", "Tingkatan Pandega sudah dicapai. Bisa melanjutkan ke Pandega Garuda. Setelah usia 25 tahun dapat menjadi anggota dewasa, misalnya Pembina."]], ["R33", [["golongan", "==", "Belum cukup umur"]], ["saran", "Belum dapat menjadi peserta didik Pramuka. Golongan Siaga dimulai pada usia 7 tahun."]], ["R34", [["golongan", "==", "Anggota dewasa"]], ["saran", "Usia di atas 25 tahun bukan lagi peserta didik. Dapat bergabung sebagai anggota dewasa, misalnya Pembina Pramuka."]]];
+var SKU = [["sku_siaga_mula", "SKU Siaga Mula"], ["sku_siaga_bantu", "SKU Siaga Bantu"], ["sku_siaga_tata", "SKU Siaga Tata"], ["sku_penggalang_ramu", "SKU Penggalang Ramu"], ["sku_penggalang_rakit", "SKU Penggalang Rakit"], ["sku_penggalang_terap", "SKU Penggalang Terap"], ["sku_penegak_bantara", "SKU Penegak Bantara"], ["sku_penegak_laksana", "SKU Penegak Laksana"], ["sku_pandega", "SKU Pandega"]];
+var OPS = {"==": function(a, b) { return a === b; }, ">=": function(a, b) { return a >= b; },
+           "<=": function(a, b) { return a <= b; }, ">": function(a, b) { return a > b; },
+           "<": function(a, b) { return a < b; }};
+function ruleText(r) {
+  return r[0] + ": JIKA " + r[1].map(function(k) { return k.join(" "); }).join(" DAN ") +
+         " MAKA " + r[2][0] + " = " + r[2][1];
+}
+function infer(facts0) {
+  var f = Object.assign({}, facts0), fired = [], cycles = [];
+  for (;;) {
+    var cs = RULES.filter(function(r) {
+      return fired.indexOf(r[0]) < 0 && r[1].every(function(k) { return k[0] in f && OPS[k[1]](f[k[0]], k[2]); });
+    });
+    cycles.push({cs: cs.map(function(r) { return r[0]; }), rule: cs[0] || null});
+    if (!cs.length) break;
+    f[cs[0][2][0]] = cs[0][2][1];
+    fired.push(cs[0][0]);
+  }
+  return {f: f, fired: fired, cycles: cycles};
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const KEY = "pramuka-sistem-pakar";
+const GOLONGAN = ["Siaga", "Penggalang", "Penegak", "Pandega"];
+const CONTOH = [["Usia 8, belum ada SKU", 8, []], ["Usia 13, Ramu + Rakit", 13, [4, 5]], ["Usia 17, Bantara", 17, [7]],
+  ["Usia 22, SKU Pandega", 22, [9]], ["Usia 9, Mula + Bantu", 9, [1, 2]], ["Usia 5", 5, []]];
+const TAHAP = {golongan: "Menentukan golongan (dari usia)", tingkatan: "Menentukan tingkatan (dari golongan dan SKU)", saran: "Menentukan saran"};
+
+$("sku").innerHTML = GOLONGAN.map(g => `<div class="grp"><span class="gname">${g}</span>` +
+  SKU.map((s, i) => s[1].split(" ")[1] !== g ? "" :
+    `<label class="cek"><input type="checkbox" id="sku${i + 1}" value="${i + 1}" data-g="${g}"><span>${i + 1}. ${esc(s[1].replace("SKU ", ""))}</span></label>`).join("") +
+  `</div>`).join("");
+
+$("contoh").innerHTML = CONTOH.map((c, i) => `<button type="button" data-i="${i}">${esc(c[0])}</button>`).join("");
+
+let prev = "";
+$("aturan").tBodies[0].innerHTML = RULES.map(r => {
+  const a = r[2][0];
+  const head = a !== prev ? `<tr class="th"><td colspan="3" data-l="">${TAHAP[a]}</td></tr>` : "";
+  prev = a;
+  return head + `<tr data-r="${r[0]}"><td>${r[0]}</td><td>${esc(r[1].map(k => k.join(" ")).join(" DAN "))}</td><td>${esc(a)} = ${esc(r[2][1])}</td></tr>`;
+}).join("");
+
+function setInput(usia, nomor) {
+  $("usia").value = usia;
+  SKU.forEach((s, i) => { $("sku" + (i + 1)).checked = nomor.includes(i + 1); });
+}
+
+function run(changed) {
+  const teks = $("usia").value.trim(), usia = Number(teks);
+  const ok = teks !== "" && Number.isInteger(usia) && usia >= 1 && usia <= 100;
+  $("err").hidden = ok;
+  if (!ok) return;
+
+  // SKU hanya bisa dipilih dari golongan hasil aturan R1-R6 dan harus berurutan:
+  // mencentang SKU ikut mencentang SKU di bawahnya, melepas SKU ikut melepas SKU di atasnya.
+  const gol = infer({usia: usia}).f.golongan;
+  const boxes = SKU.map((s, i) => $("sku" + (i + 1)));
+  if (changed && !changed.checked) boxes.forEach(b => { if (b.dataset.g === changed.dataset.g && +b.value > +changed.value) b.checked = false; });
+  const top = Math.max(0, ...boxes.filter(b => b.checked && b.dataset.g === gol).map(b => +b.value));
+  boxes.forEach(b => { b.disabled = b.dataset.g !== gol; b.checked = !b.disabled && +b.value <= top; });
+  $("sku-info").textContent = GOLONGAN.includes(gol)
+    ? `Sesuai usia, hanya SKU golongan ${gol} yang bisa dipilih. SKU harus berurutan, jadi SKU di bawahnya ikut tercentang.`
+    : "Usia ini tidak termasuk peserta didik, jadi tidak ada SKU yang bisa dipilih.";
+  const nomor = SKU.map((s, i) => i + 1).filter(n => $("sku" + n).checked);
+  const facts = {usia: usia};
+  SKU.forEach((s, i) => { facts[s[0]] = nomor.includes(i + 1) ? "ya" : "tidak"; });
+  const {f, fired, cycles} = infer(facts);
+
+  $("gol").textContent = f.golongan || "-";
+  $("ting").textContent = f.tingkatan || "-";
+  $("saran").textContent = f.saran || "";
+
+  const awal = "usia = " + usia + (nomor.length ? ", " + nomor.map(n => SKU[n - 1][1]).join(", ") : ", belum ada SKU");
+  $("rantai").innerHTML = `<li><b>Fakta awal</b><span>${esc(awal)}</span></li>` +
+    fired.map(code => {
+      const r = RULES.find(x => x[0] === code), a = r[2][0];
+      return `<li class="sep" aria-hidden="true">→</li><li><b>${code}</b><span>${a === "saran" ? "saran diberikan" : esc(a + " = " + r[2][1])}</span></li>`;
+    }).join("");
+
+  $("fakta").innerHTML = Object.keys(facts).map(k => `<span class="fk${facts[k] === "ya" ? " ya" : ""}">${esc(k)} = ${esc(facts[k])}</span>`).join("");
+
+  $("siklus").innerHTML = cycles.map((c, i) => c.rule
+    ? `<li class="on"><h4>Siklus ${i + 1}</h4><dl><dt>Aturan yang cocok</dt><dd>${c.cs.join(", ")}</dd>` +
+      `<dt>Aturan dipicu</dt><dd>${esc(ruleText(c.rule))}</dd><dt>Fakta baru</dt><dd><b>${esc(c.rule[2][0] + " = " + c.rule[2][1])}</b></dd></dl></li>`
+    : `<li><h4>Siklus ${i + 1}</h4><p>Tidak ada aturan baru yang cocok. Inferensi berhenti. Urutan aturan yang dipicu: ${fired.join(" → ")}.</p></li>`).join("");
+
+  document.querySelectorAll("#aturan tr[data-r]").forEach(tr => tr.classList.toggle("on", fired.includes(tr.dataset.r)));
+  try { localStorage.setItem(KEY, JSON.stringify({usia: usia, sku: nomor})); } catch (e) {}
+}
+
+let awal = {usia: 13, sku: [4, 5]};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.sku)) awal = s; } catch (e) {}
+setInput(awal.usia, awal.sku);
+run();
+
+$("f").addEventListener("input", e => run(e.target.type === "checkbox" ? e.target : null));
+$("f").addEventListener("submit", e => e.preventDefault());
+$("contoh").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const c = CONTOH[+b.dataset.i];
+  setInput(c[1], c[2]);
+  run();
+});
+$("salin").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("kode").textContent);
+    $("salin-st").textContent = "Kode sudah disalin.";
+  } catch (e) {
+    const r = document.createRange();
+    r.selectNodeContents($("kode"));
+    const s = getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    $("salin-st").textContent = "Tidak bisa menyalin otomatis. Kode sudah dipilih, tekan Ctrl+C (atau Salin di HP).";
+  }
+});
+}
+</script>
+</body>
+</html>
